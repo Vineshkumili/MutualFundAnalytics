@@ -1,0 +1,7 @@
+fund_key,amfi_code,scheme_name,fund_house,scheme_type,scheme_category,category_group,isin_growth,isin_div_reinvestment,raw_label,source_file
+1,119551,Aditya Birla Sun Life Banking & PSU Debt Fund  - DIRECT - IDCW,Aditya Birla Sun Life Mutual Fund,Open Ended Schemes,Debt Scheme - Banking and PSU Fund,Debt Scheme,INF209KA12Z1,INF209KA13Z9,SBI_BLUECHIP,data/raw/SBI_BLUECHIP.csv
+2,120503,Axis ELSS Tax Saver Fund - Direct Plan - Growth Option,Axis Mutual Fund,Open Ended Schemes,Equity Scheme - ELSS,Equity Scheme,INF846K01EW2,,ICICI_BLUECHIP,data/raw/ICICI_BLUECHIP.csv
+3,119092,HDFC Money Market Fund - Growth Option - Direct Plan,HDFC Mutual Fund,Open Ended Schemes,Debt Scheme - Money Market Fund,Debt Scheme,INF179KB1HU9,,AXIS_BLUECHIP,data/raw/AXIS_BLUECHIP.csv
+4,118632,Nippon India Large Cap Fund - Direct Plan Growth Plan - Growth Option,Nippon India Mutual Fund,Open Ended Schemes,Equity Scheme - Large Cap Fund,Equity Scheme,INF204K01XI3,,NIPPON_LARGECAP,data/raw/NIPPON_LARGECAP.csv
+5,125497,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Open Ended Schemes,Equity Scheme - Small Cap Fund,Equity Scheme,INF200K01T51,,HDFC_TOP100,data/raw/HDFC_TOP100.csv
+6,120841,quant Mid Cap Fund - Growth Option - Direct Plan,quant Mutual Fund,Open Ended Schemes,Equity Scheme - Mid Cap Fund,Equity Scheme,INF966L01887,,KOTAK_BLUECHIP,data/raw/KOTAK_BLUECHIP.csv

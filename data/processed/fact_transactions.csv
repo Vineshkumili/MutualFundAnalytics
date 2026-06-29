@@ -1,0 +1,1 @@
+transaction_fact_key,fund_key,date_key,transaction_id,investor_id,transaction_date,transaction_type,amount,state,kyc_status
