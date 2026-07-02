@@ -1,32 +1,6 @@
-# Day 1 Data Quality Report
+# Day 1 Data Quality Summary
 
-## Data Sources
-- fund_master.csv
-- HDFC_TOP100.csv
-- SBI_BLUECHIP.csv
-- ICICI_BLUECHIP.csv
-- NIPPON_LARGECAP.csv
-- AXIS_BLUECHIP.csv
-- KOTAK_BLUECHIP.csv
-
-## Observations
-
-1. Successfully fetched live NAV data from MFAPI.
-2. Fund master dataset loaded successfully.
-3. NAV files saved in data/raw directory.
-4. nav_history.csv is currently unavailable.
-5. AMFI validation could not be completed due to missing nav_history dataset.
-
-## Data Quality Checks
-
-- Missing values: To be analyzed.
-- Duplicate records: To be analyzed.
-- Scheme code validation: Pending.
-- Data consistency: Appears valid for available datasets.
-
-## Next Steps
-
-1. Obtain nav_history.csv dataset.
-2. Complete AMFI code validation.
-3. Perform missing value analysis.
-4. Create processed datasets.
+- Loaded 10 raw datasets from data/raw and inspected shape, dtypes, and sample rows for each source.
+- The fund master dataset contains 40 scheme rows with a six-digit amfi_code used across the NAV and performance datasets.
+- AMFI validation shows that all fund master codes are present in nav_history.csv, so the core join key is valid.
+- Notable anomalies: the SIP inflows dataset includes missing values in the `yoy_growth_pct` column, and several date-like columns are stored as strings and should be parsed before time-series analysis.

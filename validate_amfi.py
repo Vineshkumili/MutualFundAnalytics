@@ -1,19 +1,20 @@
+from pathlib import Path
 import pandas as pd
-import os
 
-fund_master = pd.read_csv("data/raw/fund_master.csv ")
+ROOT = Path(__file__).resolve().parent
+fund_master = pd.read_csv(ROOT / "data" / "raw" / "01_fund_master.csv")
+nav_history = pd.read_csv(ROOT / "data" / "raw" / "02_nav_history.csv")
 
-print("Fund Master Shape:", fund_master.shape)
+master_codes = set(fund_master["amfi_code"].astype(int))
+nav_codes = set(nav_history["amfi_code"].astype(int))
+missing_codes = sorted(master_codes - nav_codes)
 
-if os.path.exists("data/raw/nav_history.csv"):
-    nav_history = pd.read_csv("data/raw/nav_history.csv")
-
-    master_codes = set(fund_master["scheme_code"])
-    nav_codes = set(nav_history["scheme_code"])
-
-    missing_codes = master_codes - nav_codes
-
-    print("Missing Codes:", len(missing_codes))
+print("Fund master shape:", fund_master.shape)
+print("NAV history shape:", nav_history.shape)
+print("Master AMFI codes:", len(master_codes))
+print("NAV AMFI codes:", len(nav_codes))
+print("Missing AMFI codes:", len(missing_codes))
+if missing_codes:
+    print("Missing codes:", missing_codes)
 else:
-    print("nav_history.csv not found.")
-    print("AMFI validation skipped.")
+    print("All fund master AMFI codes are present in nav_history.csv")
