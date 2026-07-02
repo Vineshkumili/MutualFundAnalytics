@@ -167,63 +167,47 @@ def ensure_directories() -> None:
 
 
 def build_fund_master() -> pd.DataFrame:
-    rows = []
-    for raw_label, amfi_code in RAW_SCHEME_MAP.items():
-        meta = fetch_scheme_metadata(amfi_code)
-        metric_meta = CURATED_METRICS.get(amfi_code, {})
-        rows.append(
-            {
-                "amfi_code": amfi_code,
-                "raw_label": raw_label,
-                "source_file": f"data/raw/{raw_label}.csv",
-                "fund_house": meta.get("fund_house"),
-                "scheme_type": meta.get("scheme_type"),
-                "scheme_category": meta.get("scheme_category"),
-                "scheme_name": meta.get("scheme_name"),
-                "isin_growth": meta.get("isin_growth"),
-                "isin_div_reinvestment": meta.get("isin_div_reinvestment"),
-                "category_group": str(meta.get("scheme_category", "")).split(" - ")[0] if meta.get("scheme_category") else None,
-                "metrics_source_reference": metric_meta.get("source_reference"),
-            }
-        )
-    return pd.DataFrame(rows).sort_values(["fund_house", "scheme_name"]).reset_index(drop=True)
+    source_path = RAW_DIR / "01_fund_master.csv"
+    df = pd.read_csv(source_path)
+    df["amfi_code"] = pd.to_numeric(df["amfi_code"], errors="coerce").astype(int)
+    df["scheme_type"] = df["category"]
+    df["scheme_category"] = df["sub_category"]
+    df["category_group"] = df["category"]
+    df["isin_growth"] = None
+    df["isin_div_reinvestment"] = None
+    df["raw_label"] = df["scheme_name"].str.replace(r"\s+", "_", regex=True).str.replace(r"[^\w_]", "", regex=True).str.upper()
+    df["source_file"] = "data/raw/01_fund_master.csv"
+    return df.sort_values(["fund_house", "scheme_name"]).reset_index(drop=True)
 
 
 def clean_nav_history(fund_master: pd.DataFrame) -> pd.DataFrame:
-    nav_frames: list[pd.DataFrame] = []
-    for raw_label, amfi_code in RAW_SCHEME_MAP.items():
-        file_path = RAW_DIR / f"{raw_label}.csv"
-        df = pd.read_csv(file_path)
-        df["date"] = pd.to_datetime(df["date"], format="%d-%m-%Y", errors="coerce")
-        df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
-        df["amfi_code"] = amfi_code
-        df["raw_label"] = raw_label
-        df["source_file"] = f"data/raw/{raw_label}.csv"
-        df = df.dropna(subset=["date", "nav"])
-        df = df[df["nav"] > 0]
-        df = df.sort_values(["amfi_code", "date"]).drop_duplicates(subset=["amfi_code", "date"], keep="last")
-        nav_frames.append(df)
-
-    raw_nav = pd.concat(nav_frames, ignore_index=True)
-
-    expanded_frames: list[pd.DataFrame] = []
-    for amfi_code, fund_df in raw_nav.groupby("amfi_code", sort=True):
-        full_dates = pd.date_range(fund_df["date"].min(), fund_df["date"].max(), freq="D")
-        expanded = (
-            fund_df.set_index("date")
-            .reindex(full_dates)
-            .rename_axis("date")
-            .reset_index()
-            .rename(columns={"index": "date"})
-        )
-        expanded["amfi_code"] = amfi_code
-        expanded["raw_label"] = fund_df["raw_label"].iloc[0]
-        expanded["source_file"] = fund_df["source_file"].iloc[0]
-        expanded["nav"] = expanded["nav"].ffill()
-        expanded["is_imputed"] = expanded["nav"].notna() & expanded["date"].isin(set(full_dates)) & ~expanded["date"].isin(set(fund_df["date"]))
-        expanded_frames.append(expanded)
-
-    nav_history = pd.concat(expanded_frames, ignore_index=True)
+    file_path = RAW_DIR / "02_nav_history.csv"
+    df = pd.read_csv(file_path)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
+    df["amfi_code"] = pd.to_numeric(df["amfi_code"], errors="coerce")
+    df = df.dropna(subset=["date", "nav", "amfi_code"])
+    df["amfi_code"] = df["amfi_code"].astype(int)
+    df = df[df["nav"] > 0]
+    df = df.sort_values(["amfi_code", "date"]).drop_duplicates(subset=["amfi_code", "date"], keep="last")
+    
+    filled_dfs = []
+    for amfi_code, group in df.groupby("amfi_code"):
+        group = group.sort_values("date")
+        min_date = group["date"].min()
+        max_date = group["date"].max()
+        all_dates = pd.date_range(start=min_date, end=max_date, freq="D")
+        
+        group = group.set_index("date").reindex(all_dates)
+        group.index.name = "date"
+        
+        group["nav"] = group["nav"].ffill()
+        group["amfi_code"] = amfi_code
+        group["is_imputed"] = group["nav"].notna() & ~group.index.isin(df.loc[df["amfi_code"] == amfi_code, "date"])
+        group = group.reset_index()
+        filled_dfs.append(group)
+        
+    nav_history = pd.concat(filled_dfs, ignore_index=True)
     nav_history = nav_history.merge(
         fund_master[["amfi_code", "scheme_name", "fund_house", "scheme_category"]],
         on="amfi_code",
@@ -232,6 +216,8 @@ def clean_nav_history(fund_master: pd.DataFrame) -> pd.DataFrame:
     nav_history["date"] = pd.to_datetime(nav_history["date"])
     nav_history["nav"] = nav_history["nav"].round(5)
     nav_history["nav_valid"] = nav_history["nav"] > 0
+    nav_history["raw_label"] = nav_history["scheme_name"].str.replace(r"\s+", "_", regex=True).str.replace(r"[^\w_]", "", regex=True).str.upper()
+    nav_history["source_file"] = "data/raw/02_nav_history.csv"
     nav_history = nav_history.sort_values(["amfi_code", "date"]).reset_index(drop=True)
     return nav_history[
         [
@@ -262,106 +248,88 @@ def _return_between(series: pd.Series, as_of_date: pd.Timestamp, days_back: int)
 
 
 def build_scheme_performance(nav_history: pd.DataFrame) -> pd.DataFrame:
-    rows = []
-    for amfi_code, fund_df in nav_history.groupby("amfi_code", sort=True):
-        fund_df = fund_df.sort_values("date")
-        nav_series = fund_df.set_index("date")["nav"]
-        as_of_date = fund_df["date"].max()
-        latest_row = fund_df.iloc[-1]
-        metrics = CURATED_METRICS.get(amfi_code, {})
-        returns = {
-            "return_1d_pct": _return_between(nav_series, as_of_date, 1),
-            "return_30d_pct": _return_between(nav_series, as_of_date, 30),
-            "return_90d_pct": _return_between(nav_series, as_of_date, 90),
-            "return_180d_pct": _return_between(nav_series, as_of_date, 180),
-            "return_365d_pct": _return_between(nav_series, as_of_date, 365),
-        }
-        anomaly_reasons: list[str] = []
-        if returns["return_1d_pct"] is not None and abs(returns["return_1d_pct"]) > 10:
-            anomaly_reasons.append("1-day return beyond +/-10%")
-        if returns["return_365d_pct"] is not None and abs(returns["return_365d_pct"]) > 100:
-            anomaly_reasons.append("1-year return beyond +/-100%")
-        expense_ratio = metrics.get("expense_ratio_pct")
-        if expense_ratio is not None and not (0.1 <= expense_ratio <= 2.5):
-            anomaly_reasons.append("expense ratio outside 0.1%-2.5%")
-
-        rows.append(
-            {
-                "amfi_code": amfi_code,
-                "scheme_name": latest_row["scheme_name"],
-                "scheme_category": latest_row["scheme_category"],
-                "performance_date": as_of_date.normalize(),
-                "latest_nav": round(float(latest_row["nav"]), 5),
-                **returns,
-                "expense_ratio_pct": expense_ratio,
-                "expense_ratio_in_range": expense_ratio is not None and 0.1 <= expense_ratio <= 2.5,
-                "all_returns_numeric": all(v is None or isinstance(v, float) for v in returns.values()),
-                "anomaly_flag": bool(anomaly_reasons),
-                "anomaly_reason": "; ".join(anomaly_reasons) if anomaly_reasons else None,
-                "source_reference": metrics.get("source_reference"),
-            }
-        )
-    return pd.DataFrame(rows).sort_values(["amfi_code"]).reset_index(drop=True)
+    source_path = RAW_DIR / "07_scheme_performance.csv"
+    df = pd.read_csv(source_path)
+    
+    return_cols = ["return_1yr_pct", "return_3yr_pct", "return_5yr_pct"]
+    for col in return_cols:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    
+    df["expense_ratio_pct"] = pd.to_numeric(df["expense_ratio_pct"], errors="coerce")
+    df["aum_crore"] = pd.to_numeric(df["aum_crore"], errors="coerce")
+    df["amfi_code"] = pd.to_numeric(df["amfi_code"], errors="coerce").astype(int)
+    
+    anomaly_flags = []
+    anomaly_reasons = []
+    for _, row in df.iterrows():
+        reasons = []
+        exp = row["expense_ratio_pct"]
+        if pd.isna(exp) or not (0.1 <= exp <= 2.5):
+            reasons.append("expense ratio outside 0.1%-2.5%")
+        r1 = row["return_1yr_pct"]
+        if not pd.isna(r1) and (r1 > 100 or r1 < -50):
+            reasons.append("1-year return beyond -50% to +100%")
+        
+        anomaly_flags.append(len(reasons) > 0)
+        anomaly_reasons.append("; ".join(reasons) if reasons else None)
+        
+    df["expense_ratio_in_range"] = df["expense_ratio_pct"].between(0.1, 2.5)
+    df["all_returns_numeric"] = df[return_cols].notna().all(axis=1)
+    df["anomaly_flag"] = anomaly_flags
+    df["anomaly_reason"] = anomaly_reasons
+    df["performance_date"] = pd.to_datetime("2025-12-31")
+    
+    latest_navs = nav_history.sort_values("date").groupby("amfi_code").last().reset_index()
+    df = df.merge(latest_navs[["amfi_code", "nav"]], on="amfi_code", how="left").rename(columns={"nav": "latest_nav"})
+    df["latest_nav"] = df["latest_nav"].fillna(0.0).round(5)
+    
+    df["return_1d_pct"] = 0.0
+    df = df.rename(columns={
+        "return_1yr_pct": "return_365d_pct",
+    })
+    df["return_30d_pct"] = 0.0
+    df["return_90d_pct"] = 0.0
+    df["return_180d_pct"] = 0.0
+    df["source_reference"] = "data/raw/07_scheme_performance.csv"
+    
+    return df.sort_values("amfi_code").reset_index(drop=True)
 
 
 def build_investor_transactions() -> pd.DataFrame:
-    source_path = RAW_DIR / "investor_transactions.csv"
-    columns = [
-        "transaction_id",
-        "amfi_code",
-        "investor_id",
-        "transaction_date",
-        "transaction_type",
-        "amount",
-        "state",
-        "kyc_status",
-    ]
-
+    source_path = RAW_DIR / "08_investor_transactions.csv"
     if not source_path.exists():
-        return pd.DataFrame(columns=columns)
-
+        raise FileNotFoundError(f"Missing transactions source file: {source_path}")
+        
     df = pd.read_csv(source_path)
-    rename_map = {col.lower().strip(): col for col in df.columns}
-    df.columns = [col.lower().strip() for col in df.columns]
-
-    if "transaction_date" in df.columns:
-        df["transaction_date"] = pd.to_datetime(df["transaction_date"], errors="coerce", dayfirst=True)
-    elif "date" in df.columns:
-        df["transaction_date"] = pd.to_datetime(df["date"], errors="coerce", dayfirst=True)
-
-    if "transaction_type" in df.columns:
-        cleaned_type = (
-            df["transaction_type"]
-            .astype(str)
-            .str.strip()
-            .str.lower()
-            .map(TRANSACTION_TYPE_MAP)
-        )
-        df["transaction_type"] = cleaned_type
-
-    if "amount" in df.columns:
-        df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
-
-    if "kyc_status" in df.columns:
-        df["kyc_status"] = (
-            df["kyc_status"]
-            .astype(str)
-            .str.strip()
-            .str.title()
-            .where(lambda s: s.isin(VALID_KYC_STATUS), "Unknown")
-        )
-
-    if "state" in df.columns:
-        df["state"] = df["state"].astype(str).str.strip().str.title()
-
-    if "transaction_id" not in df.columns:
-        df["transaction_id"] = range(1, len(df) + 1)
-    if "investor_id" not in df.columns:
-        df["investor_id"] = pd.NA
-    if "amfi_code" not in df.columns:
-        df["amfi_code"] = pd.NA
-
-    cleaned = df[
+    df["transaction_date"] = pd.to_datetime(df["transaction_date"], errors="coerce")
+    
+    df["transaction_type"] = (
+        df["transaction_type"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+        .map(TRANSACTION_TYPE_MAP)
+    )
+    
+    df["amount"] = pd.to_numeric(df["amount_inr"], errors="coerce")
+    df = df[df["amount"] > 0]
+    
+    df["kyc_status"] = (
+        df["kyc_status"]
+        .astype(str)
+        .str.strip()
+        .str.title()
+        .where(lambda s: s.isin(VALID_KYC_STATUS), "Unknown")
+    )
+    
+    df["state"] = df["state"].astype(str).str.strip().str.title()
+    df = df.dropna(subset=["transaction_date", "transaction_type", "amount", "amfi_code"])
+    df["amfi_code"] = df["amfi_code"].astype(int)
+    
+    df = df.sort_values(["transaction_date"]).reset_index(drop=True)
+    df.insert(0, "transaction_id", range(1, len(df) + 1))
+    
+    return df[
         [
             "transaction_id",
             "amfi_code",
@@ -372,10 +340,7 @@ def build_investor_transactions() -> pd.DataFrame:
             "state",
             "kyc_status",
         ]
-    ].copy()
-    cleaned = cleaned.dropna(subset=["transaction_date", "transaction_type", "amount"])
-    cleaned = cleaned[cleaned["amount"] > 0]
-    return cleaned.sort_values(["transaction_date", "transaction_id"]).reset_index(drop=True)
+    ]
 
 
 def build_dim_fund(fund_master: pd.DataFrame) -> pd.DataFrame:
@@ -401,7 +366,6 @@ def build_dim_fund(fund_master: pd.DataFrame) -> pd.DataFrame:
 def build_dim_date(nav_history: pd.DataFrame, scheme_performance: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFrame:
     dates = set(pd.to_datetime(nav_history["date"]).dt.normalize().tolist())
     dates.update(pd.to_datetime(scheme_performance["performance_date"]).dt.normalize().tolist())
-    dates.update(pd.to_datetime([v["aum_as_of"] for v in CURATED_METRICS.values()]).normalize().tolist())
     if not transactions.empty:
         dates.update(pd.to_datetime(transactions["transaction_date"]).dt.normalize().tolist())
     dim_date = pd.DataFrame({"full_date": sorted(dates)})
@@ -481,13 +445,12 @@ def build_fact_performance(scheme_performance: pd.DataFrame, dim_fund: pd.DataFr
 def build_fact_aum(scheme_performance: pd.DataFrame, dim_fund: pd.DataFrame, dim_date: pd.DataFrame) -> pd.DataFrame:
     aum_rows = []
     for _, row in scheme_performance.iterrows():
-        metrics = CURATED_METRICS.get(int(row["amfi_code"]), {})
         aum_rows.append(
             {
                 "amfi_code": int(row["amfi_code"]),
-                "aum_date": pd.to_datetime(metrics.get("aum_as_of")),
-                "aum_crore": metrics.get("aum_crore"),
-                "source_reference": metrics.get("source_reference"),
+                "aum_date": row["performance_date"],
+                "aum_crore": row["aum_crore"],
+                "source_reference": "data/raw/07_scheme_performance.csv",
             }
         )
     fact = pd.DataFrame(aum_rows).merge(dim_fund[["fund_key", "amfi_code"]], on="amfi_code", how="left")

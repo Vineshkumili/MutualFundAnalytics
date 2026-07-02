@@ -1,7 +1,41 @@
 fund_key,amfi_code,scheme_name,fund_house,scheme_type,scheme_category,category_group,isin_growth,isin_div_reinvestment,raw_label,source_file
-1,119551,Aditya Birla Sun Life Banking & PSU Debt Fund  - DIRECT - IDCW,Aditya Birla Sun Life Mutual Fund,Open Ended Schemes,Debt Scheme - Banking and PSU Fund,Debt Scheme,INF209KA12Z1,INF209KA13Z9,SBI_BLUECHIP,data/raw/SBI_BLUECHIP.csv
-2,120503,Axis ELSS Tax Saver Fund - Direct Plan - Growth Option,Axis Mutual Fund,Open Ended Schemes,Equity Scheme - ELSS,Equity Scheme,INF846K01EW2,,ICICI_BLUECHIP,data/raw/ICICI_BLUECHIP.csv
-3,119092,HDFC Money Market Fund - Growth Option - Direct Plan,HDFC Mutual Fund,Open Ended Schemes,Debt Scheme - Money Market Fund,Debt Scheme,INF179KB1HU9,,AXIS_BLUECHIP,data/raw/AXIS_BLUECHIP.csv
-4,118632,Nippon India Large Cap Fund - Direct Plan Growth Plan - Growth Option,Nippon India Mutual Fund,Open Ended Schemes,Equity Scheme - Large Cap Fund,Equity Scheme,INF204K01XI3,,NIPPON_LARGECAP,data/raw/NIPPON_LARGECAP.csv
-5,125497,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Open Ended Schemes,Equity Scheme - Small Cap Fund,Equity Scheme,INF200K01T51,,HDFC_TOP100,data/raw/HDFC_TOP100.csv
-6,120841,quant Mid Cap Fund - Growth Option - Direct Plan,quant Mutual Fund,Open Ended Schemes,Equity Scheme - Mid Cap Fund,Equity Scheme,INF966L01887,,KOTAK_BLUECHIP,data/raw/KOTAK_BLUECHIP.csv
+1,101206,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Large Cap,Equity,,,ABSL_FRONTLINE_EQUITY_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+2,101208,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt,Liquid,Debt,,,ABSL_LIQUID_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+3,101207,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity,Small Cap,Equity,,,ABSL_SMALL_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+4,119093,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity,Large Cap,Equity,,,AXIS_BLUECHIP_FUND__DIRECT__GROWTH,data/raw/01_fund_master.csv
+5,119092,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity,Large Cap,Equity,,,AXIS_BLUECHIP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+6,119094,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity,Mid Cap,Equity,,,AXIS_MIDCAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+7,119095,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity,Small Cap,Equity,,,AXIS_SMALL_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+8,149323,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity,Mid Cap,Equity,,,DSP_MIDCAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+9,149324,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity,Small Cap,Equity,,,DSP_SMALL_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+10,149322,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity,Large Cap,Equity,,,DSP_TOP_100_EQUITY_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+11,125498,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity,Mid Cap,Equity,,,HDFC_MIDCAP_OPPORTUNITIES_FUND__DIRECT__GROWTH,data/raw/01_fund_master.csv
+12,100033,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity,Mid Cap,Equity,,,HDFC_MIDCAP_OPPORTUNITIES_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+13,100025,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt,Short Duration,Debt,,,HDFC_SHORT_TERM_DEBT_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+14,125497,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity,Large Cap,Equity,,,HDFC_TOP_100_FUND__DIRECT_PLAN__GROWTH,data/raw/01_fund_master.csv
+15,100016,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity,Large Cap,Equity,,,HDFC_TOP_100_FUND__REGULAR_PLAN__GROWTH,data/raw/01_fund_master.csv
+16,120504,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity,Large Cap,Equity,,,ICICI_PRU_BLUECHIP_FUND__DIRECT__GROWTH,data/raw/01_fund_master.csv
+17,120503,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity,Large Cap,Equity,,,ICICI_PRU_BLUECHIP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+18,120507,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt,Liquid,Debt,,,ICICI_PRU_LIQUID_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+19,120505,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity,Mid Cap,Equity,,,ICICI_PRU_MIDCAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+20,120506,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity,Value,Equity,,,ICICI_PRU_VALUE_DISCOVERY_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+21,120841,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity,Large Cap,Equity,,,KOTAK_BLUECHIP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+22,120842,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity,Mid Cap,Equity,,,KOTAK_EMERGING_EQUITY_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+23,120843,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity,Flexi Cap,Equity,,,KOTAK_FLEXICAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+24,120844,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt,Liquid,Debt,,,KOTAK_LIQUID_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+25,148568,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity,Large & Mid Cap,Equity,,,MIRAE_ASSET_EMERGING_BLUECHIP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+26,148567,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity,Large Cap,Equity,,,MIRAE_ASSET_LARGE_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+27,148569,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity,ELSS,Equity,,,MIRAE_ASSET_TAX_SAVER_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+28,118635,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity,Index/ETF,Equity,,,NIPPON_INDIA_ETF_NIFTY_50_BEES,data/raw/01_fund_master.csv
+29,118636,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt,Gilt,Debt,,,NIPPON_INDIA_GILT_SECURITIES_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+30,118633,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity,Large Cap,Equity,,,NIPPON_INDIA_LARGE_CAP_FUND__DIRECT__GROWTH,data/raw/01_fund_master.csv
+31,118632,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity,Large Cap,Equity,,,NIPPON_INDIA_LARGE_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+32,118634,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity,Small Cap,Equity,,,NIPPON_INDIA_SMALL_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+33,119552,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Large Cap,Equity,,,SBI_BLUECHIP_FUND__DIRECT_PLAN__GROWTH,data/raw/01_fund_master.csv
+34,119551,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Large Cap,Equity,,,SBI_BLUECHIP_FUND__REGULAR_PLAN__GROWTH,data/raw/01_fund_master.csv
+35,119120,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt,Gilt,Debt,,,SBI_MAGNUM_GILT_FUND__REGULAR_PLAN__GROWTH,data/raw/01_fund_master.csv
+36,119599,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity,Small Cap,Equity,,,SBI_SMALL_CAP_FUND__DIRECT_PLAN__GROWTH,data/raw/01_fund_master.csv
+37,119598,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity,Small Cap,Equity,,,SBI_SMALL_CAP_FUND__REGULAR_PLAN__GROWTH,data/raw/01_fund_master.csv
+38,102887,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Flexi Cap,Equity,,,UTI_FLEXI_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+39,102886,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity,Mid Cap,Equity,,,UTI_MID_CAP_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv
+40,102885,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity,Index,Equity,,,UTI_NIFTY_50_INDEX_FUND__REGULAR__GROWTH,data/raw/01_fund_master.csv

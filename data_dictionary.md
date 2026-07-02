@@ -7,32 +7,32 @@
 - Note: `data/raw/investor_transactions.csv` and `data/raw/scheme_performance.csv` were not present in the repository, so the pipeline creates an empty cleaned `investor_transactions.csv` and derives `scheme_performance.csv` from cleaned NAV histories plus curated public AUM and expense-ratio references.
 
 ## Processed Files
-- `data/processed/fund_master.csv`: 6 rows
-- `data/processed/nav_history.csv`: 29203 rows
-- `data/processed/investor_transactions.csv`: 0 rows
-- `data/processed/scheme_performance.csv`: 6 rows
-- `data/processed/dim_fund.csv`: 6 rows
-- `data/processed/dim_date.csv`: 4924 rows
-- `data/processed/fact_nav.csv`: 29203 rows
-- `data/processed/fact_transactions.csv`: 0 rows
-- `data/processed/fact_performance.csv`: 6 rows
-- `data/processed/fact_aum.csv`: 6 rows
+- `data/processed/fund_master.csv`: 40 rows
+- `data/processed/nav_history.csv`: 64320 rows
+- `data/processed/investor_transactions.csv`: 32778 rows
+- `data/processed/scheme_performance.csv`: 40 rows
+- `data/processed/dim_fund.csv`: 40 rows
+- `data/processed/dim_date.csv`: 1608 rows
+- `data/processed/fact_nav.csv`: 64320 rows
+- `data/processed/fact_transactions.csv`: 32778 rows
+- `data/processed/fact_performance.csv`: 40 rows
+- `data/processed/fact_aum.csv`: 40 rows
 
 ## Row Count Verification
 The counts below confirm that each SQLite table row count matches its processed CSV source.
 
 | csv_name | table_name | csv_rows | sqlite_rows | counts_match |
 |---|---|---|---|---|
-| fund_master.csv | stg_fund_master | 6 | 6 | True |
-| nav_history.csv | stg_nav_history | 29203 | 29203 | True |
-| investor_transactions.csv | stg_investor_transactions | 0 | 0 | True |
-| scheme_performance.csv | stg_scheme_performance | 6 | 6 | True |
-| dim_fund.csv | dim_fund | 6 | 6 | True |
-| dim_date.csv | dim_date | 4924 | 4924 | True |
-| fact_nav.csv | fact_nav | 29203 | 29203 | True |
-| fact_transactions.csv | fact_transactions | 0 | 0 | True |
-| fact_performance.csv | fact_performance | 6 | 6 | True |
-| fact_aum.csv | fact_aum | 6 | 6 | True |
+| fund_master.csv | stg_fund_master | 40 | 40 | True |
+| nav_history.csv | stg_nav_history | 64320 | 64320 | True |
+| investor_transactions.csv | stg_investor_transactions | 32778 | 32778 | True |
+| scheme_performance.csv | stg_scheme_performance | 40 | 40 | True |
+| dim_fund.csv | dim_fund | 40 | 40 | True |
+| dim_date.csv | dim_date | 1608 | 1608 | True |
+| fact_nav.csv | fact_nav | 64320 | 64320 | True |
+| fact_transactions.csv | fact_transactions | 32778 | 32778 | True |
+| fact_performance.csv | fact_performance | 40 | 40 | True |
+| fact_aum.csv | fact_aum | 40 | 40 | True |
 
 ## Source References
 - NAV histories: `data/raw/HDFC_TOP100.csv`, `data/raw/SBI_BLUECHIP.csv`, `data/raw/ICICI_BLUECHIP.csv`, `data/raw/NIPPON_LARGECAP.csv`, `data/raw/AXIS_BLUECHIP.csv`, `data/raw/KOTAK_BLUECHIP.csv`
