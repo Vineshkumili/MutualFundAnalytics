@@ -1,0 +1,19 @@
+{
+  "name": "Bluestock Theme",
+  "dataColors": ["#1E3A8A","#2563EB","#60A5FA","#86C5FA","#C7D2FE","#F3F4F6","#374151","#111827"],
+  "background": "#FFFFFF",
+  "foreground": "#111827",
+  "tableAccent": "#2563EB",
+  "visualStyles": {
+    "*": {
+      "color": {
+        "expression": {"Solid": {"color": "#111827"}}
+      }
+    },
+    "title": {
+      "color": {
+        "expression": {"Solid": {"color": "#1E3A8A"}}
+      }
+    }
+  }
+}
